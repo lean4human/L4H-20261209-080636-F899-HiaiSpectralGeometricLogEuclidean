@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-080636-F899-HiaiSpectralGeometricLogEuclidean",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A,B$ be positive definite complex $n\\times n$ matrices. With real powers and logarithms defined by spectral functional calculus, put\n\n$$\nA\\#_\\beta B=A^{1/2}(A^{-1/2}BA^{-1/2})^\\beta A^{1/2},\\qquad \\#=\\#_{1/2},\n$$\n$$\nF_\\alpha(A,B)=(A^{-1}\\#B)^\\alpha A(A^{-1}\\#B)^\\alpha,\\qquad\nSG_{\\alpha,p}(A,B)=F_\\alpha(A^p,B^p)^{1/p},\n$$\n$$\nLE_\\alpha(A,B)=\\exp\\!\\bigl((1-\\alpha)\\log A+\\alpha\\log B\\bigr).\n$$\n\nFor positive definite $X,Y$, write $X\\prec_{\\log}Y$ when their eigenvalues, listed in decreasing order with multiplicities, satisfy\n\n$$\n\\prod_{i=1}^k\\lambda_i(X)\\le \\prod_{i=1}^k\\lambda_i(Y)\n\\quad (1\\le k\\le n),\\qquad \\det X=\\det Y.\n$$\n\nDoes every positive integer $n$, every $\\alpha>1$ and $p>0$, and every such pair $A,B$ satisfy\n\n$$\nSG_{\\alpha,p}(A,B)\\prec_{\\log} LE_\\alpha(A,B)\\,?\n$$",
+          "title": "Hiai’s Problem 3.20 on the log-majorization of the spectral geometric mean by the Log-Euclidean mean",
+          "value": "Determines whether the Log-Euclidean limit as p approaches zero is a universal upper bound in log-majorization for the quasi-weighted spectral geometric means at α > 1."
+        },
+        "zh": {
+          "statement": "设 $A,B$ 为 $n\\times n$ 复正定矩阵。实数幂和对数由谱函数演算给出，并定义\n\n$$\nA\\#_\\beta B=A^{1/2}(A^{-1/2}BA^{-1/2})^\\beta A^{1/2},\\qquad \\#=\\#_{1/2},\n$$\n$$\nF_\\alpha(A,B)=(A^{-1}\\#B)^\\alpha A(A^{-1}\\#B)^\\alpha,\\qquad\nSG_{\\alpha,p}(A,B)=F_\\alpha(A^p,B^p)^{1/p},\n$$\n$$\nLE_\\alpha(A,B)=\\exp\\!\\bigl((1-\\alpha)\\log A+\\alpha\\log B\\bigr).\n$$\n\n对正定矩阵 $X,Y$，记 $X\\prec_{\\log}Y$ 表示将特征值按降序排列（计重数）后，有\n\n$$\n\\prod_{i=1}^k\\lambda_i(X)\\le \\prod_{i=1}^k\\lambda_i(Y)\n\\quad (1\\le k\\le n),\\qquad \\det X=\\det Y.\n$$\n\n对每个正整数 $n$、任意 $\\alpha>1$ 和 $p>0$，以及任意上述矩阵对 $A,B$，是否都有\n\n$$\nSG_{\\alpha,p}(A,B)\\prec_{\\log} LE_\\alpha(A,B)\\,?\n$$",
+          "title": "Hiai 问题 3.20：对数欧几里得均值是谱几何均值的对数主序上界吗？",
+          "value": "判定在 α > 1 时，p 趋于零所得的对数欧几里得均值能否作为拟加权谱几何均值的统一对数主序上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Fumio Hiai"
+        ],
+        "locator": "§3.4, Problem 3.20, p. 22, and the summary table on p. 23. Definitions are in §2, pp. 4–5 and 7. Proposition 2.1(2), pp. 5–6, gives the reduction to positive definite inputs.",
+        "path": "README.md",
+        "prior_credit": "Fumio Hiai posed the question in Problem 3.20. TrureTuring’s SpectralGeometricLogEuclideanRefutation.result supplies a two-dimensional positive definite counterexample at α = 2 and p = 1, violating the largest-eigenvalue inequality.",
+        "revision": "02c6022affe00c3b8cf84eb24614d98d780de87e",
+        "sha256": "71015e31f76ebb25b0684c3d944deca3c6308c1a9f03e3f0ee53288e934d83c5"
+      },
+      "state": "preparing",
+      "target_digest": "954e9f90a630fafa9238aca8163c90220d3c583b81a6f0b7e6a696c8daf4dd68"
+    }
+  }
 }
