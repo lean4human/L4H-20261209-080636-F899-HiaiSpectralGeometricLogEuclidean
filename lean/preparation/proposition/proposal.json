@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A,B$ be positive definite complex $n\\times n$ matrices.",
+      "id": "inputs",
+      "lean_fragment": "  ∀ (α p : ℝ) (m : ℕ) (A B : Matrix (Fin m) (Fin m) ℂ),\n    1 < α → 0 < p → A.PosDef → B.PosDef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With real powers and logarithms defined by spectral functional calculus, put",
+      "id": "real-powers",
+      "lean_fragment": "noncomputable def HiaiProblem320.matrixPower (A : Matrix n n ℂ) (p : ℝ) : Matrix n n ℂ :=\n  cfc (fun t : ℝ => t ^ p) A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A\\#_\\beta B=A^{1/2}(A^{-1/2}BA^{-1/2})^\\beta A^{1/2},\\qquad \\#=\\#_{1/2},",
+      "id": "geometric-mean",
+      "lean_fragment": "  HiaiProblem320.matrixPower A (1 / 2) *\n    HiaiProblem320.matrixPower\n      (HiaiProblem320.matrixPower A (-1 / 2) * B * HiaiProblem320.matrixPower A (-1 / 2)) α *\n    HiaiProblem320.matrixPower A (1 / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F_\\alpha(A,B)=(A^{-1}\\#B)^\\alpha A(A^{-1}\\#B)^\\alpha,\\qquad",
+      "id": "spectral-mean",
+      "lean_fragment": "  let L := HiaiProblem320.weightedGeometricMean A⁻¹ B (1 / 2)\n  HiaiProblem320.matrixPower L α * A * HiaiProblem320.matrixPower L α",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "SG_{\\alpha,p}(A,B)=F_\\alpha(A^p,B^p)^{1/p},",
+      "id": "quasi-extension",
+      "lean_fragment": "  HiaiProblem320.matrixPower\n    (HiaiProblem320.spectralGeometricMean\n      (HiaiProblem320.matrixPower A p) (HiaiProblem320.matrixPower B p) α) (1 / p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "LE_\\alpha(A,B)=\\exp\\!\\bigl((1-\\alpha)\\log A+\\alpha\\log B\\bigr).",
+      "id": "log-euclidean",
+      "lean_fragment": "  cfc Real.exp ((1 - α) • cfc Real.log A + α • cfc Real.log B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive definite $X,Y$, write $X\\prec_{\\log}Y$ when their eigenvalues, listed in decreasing order with multiplicities, satisfy\n\n$$\n\\prod_{i=1}^k\\lambda_i(X)\\le \\prod_{i=1}^k\\lambda_i(Y)\n\\quad (1\\le k\\le n),\\qquad \\det X=\\det Y.\n$$",
+      "id": "log-majorization",
+      "lean_fragment": "  (∀ s : Finset (Fin m), ∃ t : Finset (Fin m), t.card = s.card ∧\n    ∏ i ∈ s, hX.eigenvalues i ≤ ∏ i ∈ t, hY.eigenvalues i) ∧ X.det = Y.det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target uses positive definite inputs, for which the inverse is the ordinary matrix inverse. The paper also defines the means on positive semidefinite pairs with $s(A)\\ge s(B)$, where $s$ is the support projection. By Proposition 2.1(2), both means on that domain are limits along $(A+\\varepsilon I,B+\\varepsilon I)$ as $\\varepsilon\\downarrow0$. Continuity of the ordered eigenvalues and determinant makes the two universal assertions equivalent.",
+      "id": "positive-definite-reduction",
+      "lean_fragment": "    1 < α → 0 < p → A.PosDef → B.PosDef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every positive integer $n$, every $\\alpha>1$ and $p>0$, and every such pair $A,B$ satisfy\n\n$$\nSG_{\\alpha,p}(A,B)\\prec_{\\log} LE_\\alpha(A,B)\\,?\n$$",
+      "id": "problem-3-20",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (α p : ℝ) (m : ℕ) (A B : Matrix (Fin m) (Fin m) ℂ),\n    1 < α → 0 < p → A.PosDef → B.PosDef →\n    ∀ (hX : (HiaiProblem320.SG α p A B).IsHermitian)\n      (hY : (HiaiProblem320.LE α A B).IsHermitian),\n      HiaiProblem320.LogMajorized (HiaiProblem320.SG α p A B) (HiaiProblem320.LE α A B) hX hY",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-02c6022affe00c3b8cf84eb24614d98d780de87e",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether that limit is a universal upper bound in log-majorization for all α>1 and p>0. The frozen positive definite formulation captures the full question by simultaneous regularization and continuity.",
+      "credit": "Fumio Hiai posed Problem 3.20 in arXiv:2510.04691v3 (20 January 2026), pp. 22–23. The Omega Institute's TrureTuring refutation supplies the subsequent two-dimensional Lean counterexample at α=2 and p=1, using the failure of the largest-eigenvalue comparison.",
+      "motivation": "Hiai compares finite-dimensional quasi-geometric matrix means in log-majorization. Theorem 2.2 identifies the Log-Euclidean mean as the limit of the spectral geometric quasi-mean as the positive power tends to zero.",
+      "statement": "Let $A,B$ be positive definite complex $n\\times n$ matrices. With real powers and logarithms defined by spectral functional calculus, put\n\n$$\nA\\#_\\beta B=A^{1/2}(A^{-1/2}BA^{-1/2})^\\beta A^{1/2},\\qquad \\#=\\#_{1/2},\n$$\n$$\nF_\\alpha(A,B)=(A^{-1}\\#B)^\\alpha A(A^{-1}\\#B)^\\alpha,\\qquad\nSG_{\\alpha,p}(A,B)=F_\\alpha(A^p,B^p)^{1/p},\n$$\n$$\nLE_\\alpha(A,B)=\\exp\\!\\bigl((1-\\alpha)\\log A+\\alpha\\log B\\bigr).\n$$\n\nFor positive definite $X,Y$, write $X\\prec_{\\log}Y$ when their eigenvalues, listed in decreasing order with multiplicities, satisfy\n\n$$\n\\prod_{i=1}^k\\lambda_i(X)\\le \\prod_{i=1}^k\\lambda_i(Y)\n\\quad (1\\le k\\le n),\\qquad \\det X=\\det Y.\n$$\n\nDoes every positive integer $n$, every $\\alpha>1$ and $p>0$, and every such pair $A,B$ satisfy\n\n$$\nSG_{\\alpha,p}(A,B)\\prec_{\\log} LE_\\alpha(A,B)\\,?\n$$",
+      "title": "Hiai’s Problem 3.20 on the log-majorization of the spectral geometric mean by the Log-Euclidean mean"
+    },
+    "zh": {
+      "contribution": "冻结命题询问，当 α>1、p>0 时，该极限是否总是谱几何拟均值的对数主序上界。沿两个输入同时加 εI 取极限，正定表述与原文表述等价。",
+      "credit": "Fumio Hiai 在 arXiv:2510.04691v3（2026 年 1 月 20 日）第 22–23 页提出问题 3.20。The Omega Institute 的 TrureTuring 提供了 α=2、p=1 的二维 Lean 反例，最大特征值已违反所问方向。",
+      "motivation": "Hiai 研究有限维矩阵的拟几何型均值之间的对数主序。定理 2.2 表明，当正幂参数趋于零时，谱几何拟均值收敛到对数欧几里得均值。",
+      "statement": "设 $A,B$ 为 $n\\times n$ 复正定矩阵。实数幂和对数由谱函数演算给出，并定义\n\n$$\nA\\#_\\beta B=A^{1/2}(A^{-1/2}BA^{-1/2})^\\beta A^{1/2},\\qquad \\#=\\#_{1/2},\n$$\n$$\nF_\\alpha(A,B)=(A^{-1}\\#B)^\\alpha A(A^{-1}\\#B)^\\alpha,\\qquad\nSG_{\\alpha,p}(A,B)=F_\\alpha(A^p,B^p)^{1/p},\n$$\n$$\nLE_\\alpha(A,B)=\\exp\\!\\bigl((1-\\alpha)\\log A+\\alpha\\log B\\bigr).\n$$\n\n对正定矩阵 $X,Y$，记 $X\\prec_{\\log}Y$ 表示将特征值按降序排列（计重数）后，有\n\n$$\n\\prod_{i=1}^k\\lambda_i(X)\\le \\prod_{i=1}^k\\lambda_i(Y)\n\\quad (1\\le k\\le n),\\qquad \\det X=\\det Y.\n$$\n\n对每个正整数 $n$、任意 $\\alpha>1$ 和 $p>0$，以及任意上述矩阵对 $A,B$，是否都有\n\n$$\nSG_{\\alpha,p}(A,B)\\prec_{\\log} LE_\\alpha(A,B)\\,?\n$$",
+      "title": "Hiai 问题 3.20：对数欧几里得均值是谱几何均值的对数主序上界吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-080636-F899-HiaiSpectralGeometricLogEuclidean",
+  "review_scope": {
+    "boundary_cases": "The α=1 and p=0 cases lie outside the question. For m=0 all index sets are empty and both determinants are one. At a singular admissible pair both means and the required comparisons extend by simultaneous positive regularization.",
+    "correspondence": {
+      "conclusion": "For every admissible choice the assertion requires SGα,p(A,B) ≺log LEα(A,B), including each eigenvalue product inequality and exact equality of determinants.",
+      "correspondence": "The target's ∀-left-subset ∃-right-subset test recovers all top-k comparisons by maximizing positive eigenvalue products at fixed cardinality. Both means admit Hermitian witnesses and the determinant clause is explicit. PosDef preserves the source scope by the joint limits in Proposition 2.1(2).",
+      "definitions": "The source uses spectral powers, A #β B from (2.1), Fα from (2.3), SGα,p from (2.4), and LEα from §2(vii). The target implements these formulas with real continuous functional calculus and ordinary matrix operations on the positive definite domain.",
+      "hypotheses": "Both inputs are same-size positive definite complex matrices, the real weight satisfies α>1, and the real power satisfies p>0. Proposition 2.1(2) reduces the stated semidefinite domain with s(A)≥s(B) to positive definite pairs.",
+      "reviewer": "site-review-9WmGQ1d0XbnwCTNaR-lQZiMSQDQd6FrnOCWK86NM7h4",
+      "scope": "This records the universal comparison in Problem 3.20. Problem 3.12 supplies a sufficient route via a different comparison, and the p. 23 table gives the opposite-direction and other-parameter results separately. Hiai posed the question and the fixed TrureTuring result gives its disproof.",
+      "source_statement": "Fumio Hiai, arXiv:2510.04691v3, §3.4, Problem 3.20, p. 22 and the p. 23 summary table. Section 6(1), p. 33, states the positive definite universal comparison convention."
+    },
+    "dependencies": "The frozen target imports Mathlib matrix order, real rpow continuous functional calculus and the matrix inverse. The paper correspondence uses Proposition 2.1(2), spectral positivity of the means, and finite-dimensional continuity of ordered eigenvalues and determinants.",
+    "domains": "The Lean binders range over α and p in ℝ, m in ℕ, and complex square matrices indexed by Fin m. The positivity and strict parameter premises select the interior of the paper's common domain.",
+    "nonvacuity": "For each positive size A=B=I makes both means equal I and satisfies all hypotheses. At α=2, p=1, m=2 the fixed witness has positive definite inputs and Hermitian outputs and yields a strict violation of the singleton inequality.",
+    "preparer": "site-publication-02c6022affe00c3b8cf84eb24614d98d780de87e",
+    "reviewer": "site-review-9WmGQ1d0XbnwCTNaR-lQZiMSQDQd6FrnOCWK86NM7h4",
+    "source_sha256": "71015e31f76ebb25b0684c3d944deca3c6308c1a9f03e3f0ee53288e934d83c5",
+    "target_digest": "954e9f90a630fafa9238aca8163c90220d3c583b81a6f0b7e6a696c8daf4dd68"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fumio Hiai"
+    ],
+    "locator": "§3.4, Problem 3.20, p. 22, and the summary table on p. 23. Definitions are in §2, pp. 4–5 and 7. Proposition 2.1(2), pp. 5–6, gives the reduction to positive definite inputs.",
+    "path": "README.md",
+    "prior_credit": "Fumio Hiai posed the question in Problem 3.20. TrureTuring’s SpectralGeometricLogEuclideanRefutation.result supplies a two-dimensional positive definite counterexample at α = 2 and p = 1, violating the largest-eigenvalue inequality.",
+    "revision": "02c6022affe00c3b8cf84eb24614d98d780de87e",
+    "sha256": "71015e31f76ebb25b0684c3d944deca3c6308c1a9f03e3f0ee53288e934d83c5"
+  },
+  "source_digest": "71015e31f76ebb25b0684c3d944deca3c6308c1a9f03e3f0ee53288e934d83c5",
+  "sources": {
+    "README.md": {
+      "sha256": "71015e31f76ebb25b0684c3d944deca3c6308c1a9f03e3f0ee53288e934d83c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic\nimport Mathlib.LinearAlgebra.Matrix.NonsingularInverse\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\nvariable {n : Type*} [Fintype n] [DecidableEq n]\n\n/-- Real powers of positive definite matrices by spectral functional calculus. -/\nnoncomputable def HiaiProblem320.matrixPower (A : Matrix n n ℂ) (p : ℝ) : Matrix n n ℂ :=\n  cfc (fun t : ℝ => t ^ p) A\n\n/-- The weighted geometric mean in Hiai's equation (2.1). -/\nnoncomputable def HiaiProblem320.weightedGeometricMean\n    (A B : Matrix n n ℂ) (α : ℝ) : Matrix n n ℂ :=\n  HiaiProblem320.matrixPower A (1 / 2) *\n    HiaiProblem320.matrixPower\n      (HiaiProblem320.matrixPower A (-1 / 2) * B * HiaiProblem320.matrixPower A (-1 / 2)) α *\n    HiaiProblem320.matrixPower A (1 / 2)\n\n/-- The weighted spectral geometric mean in equation (2.3). -/\nnoncomputable def HiaiProblem320.spectralGeometricMean\n    (A B : Matrix n n ℂ) (α : ℝ) : Matrix n n ℂ :=\n  let L := HiaiProblem320.weightedGeometricMean A⁻¹ B (1 / 2)\n  HiaiProblem320.matrixPower L α * A * HiaiProblem320.matrixPower L α\n\n/-- The quasi-extension in equation (2.4). -/\nnoncomputable def HiaiProblem320.SG (α p : ℝ) (A B : Matrix n n ℂ) : Matrix n n ℂ :=\n  HiaiProblem320.matrixPower\n    (HiaiProblem320.spectralGeometricMean\n      (HiaiProblem320.matrixPower A p) (HiaiProblem320.matrixPower B p) α) (1 / p)\n\n/-- The Log-Euclidean mean on positive definite matrices in §2(vii). -/\nnoncomputable def HiaiProblem320.LE (α : ℝ) (A B : Matrix n n ℂ) : Matrix n n ℂ :=\n  cfc Real.exp ((1 - α) • cfc Real.log A + α • cfc Real.log B)\n\n/-- For positive spectra, the subset-product inequalities are equivalent to the\ninequalities for the products of the largest eigenvalues of each cardinality. -/\ndef HiaiProblem320.LogMajorized {m : ℕ} (X Y : Matrix (Fin m) (Fin m) ℂ)\n    (hX : X.IsHermitian) (hY : Y.IsHermitian) : Prop :=\n  (∀ s : Finset (Fin m), ∃ t : Finset (Fin m), t.card = s.card ∧\n    ∏ i ∈ s, hX.eigenvalues i ≤ ∏ i ∈ t, hY.eigenvalues i) ∧ X.det = Y.det\n\n/-- Problem 3.20 on positive definite inputs, the equivalent formulation by\nProposition 2.1(2). The dimension-zero instance consists of empty products. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (α p : ℝ) (m : ℕ) (A B : Matrix (Fin m) (Fin m) ℂ),\n    1 < α → 0 < p → A.PosDef → B.PosDef →\n    ∀ (hX : (HiaiProblem320.SG α p A B).IsHermitian)\n      (hY : (HiaiProblem320.LE α A B).IsHermitian),\n      HiaiProblem320.LogMajorized (HiaiProblem320.SG α p A B) (HiaiProblem320.LE α A B) hX hY\n",
+    "state": "preparing",
+    "target_digest": "954e9f90a630fafa9238aca8163c90220d3c583b81a6f0b7e6a696c8daf4dd68"
+  },
+  "target_id": "proposition"
+}
