@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 has a unique square matrix and a unique index subset. Both determinants are one and the only subset products are also one.",
+      "clause": "inputs",
+      "conclusion": "The fixed assertion concerns each pair in this domain and compares the resulting two means for the same real weight.",
+      "definitions": "Mathlib PosDef is the usual strict positive definiteness for complex matrices, characterized by a positive quadratic form on nonzero vectors.",
+      "dependencies": "The matrix, positivity and finite index types are from Mathlib. Proposition 2.1(2) justifies the source-domain reduction.",
+      "hypotheses": "The two PosDef implications require strict positivity of both inputs. This includes Hermitianness and makes each input invertible.",
+      "nonvacuity": "For every positive size and each permitted parameter pair, A=B=I satisfies PosDef and gives SG=LE=I.",
+      "quantifiers": "Every positive integer size is represented by Fin m, and A and B are independently universally quantified square complex matrices of that common size.",
+      "scope_and_credit": "Hiai fixes the complex matrix setting in §2, p. 3. The frozen manuscript states the equivalent positive definite formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative exponents are well defined on the strictly positive spectra used here. The source handles singular pairs through regularization.",
+      "clause": "real-powers",
+      "conclusion": "Spectral diagonalization gives the usual matrix power by raising each positive eigenvalue to the specified real exponent.",
+      "definitions": "With a real exponent the scalar expression t ^ p is Real.rpow. The real continuous functional calculus applies this function on the real spectrum.",
+      "dependencies": "Mathlib provides the real continuous functional calculus for self-adjoint complex matrices and the real power used by that calculus.",
+      "hypotheses": "The matrices to which these powers are applied have positive spectra. Positive definiteness is preserved by real powers and invertible positive congruences.",
+      "nonvacuity": "The power function acts as expected already on any positive scalar matrix, including powers of the identity.",
+      "quantifiers": "The power takes any real exponent on the finite complex matrices used in the means. The source uses p, −1/2, 1/2, α and 1/p at the indicated stages.",
+      "scope_and_credit": "This interprets the spectral powers in Hiai's §2 definitions. The current target works on the positive definite domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The negative half-powers use the ordinary inverse relationship for positive definite A. The singular extension is handled via Proposition 2.1(2).",
+      "clause": "geometric-mean",
+      "conclusion": "The expression computes A #_β B. The unweighted symbol # in the spectral mean uses the specialization β=1/2.",
+      "definitions": "The helper uses the two factors A^(1/2) around the β-power of A^(−1/2) B A^(−1/2), in the source's multiplication order.",
+      "dependencies": "The helper uses matrixPower at both half-powers and at the supplied weight, with ordinary complex matrix multiplication.",
+      "hypotheses": "The matrix A^(−1/2) is positive definite and invertible. Its congruence with positive definite B yields a positive definite middle matrix.",
+      "nonvacuity": "For A=B the inner congruence is the identity and the expression evaluates to A. Positive scalar pairs also give the classical weighted geometric mean.",
+      "quantifiers": "The helper accepts an arbitrary real weight and any common finite matrix size. Its use in F fixes that weight at 1/2.",
+      "scope_and_credit": "This is Hiai's §2(iii), equation (2.1), p. 4. The specialization to β=1/2 supplies the unweighted geometric mean in equation (2.3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inverse in Lean is the ordinary matrix inverse on this domain. The generalized inverse enters the source's singular extension.",
+      "clause": "spectral-mean",
+      "conclusion": "The helper is exactly the matrix Fα(A,B) in the frozen formula, with the original input A as the middle factor.",
+      "definitions": "The first geometric-mean operand is A⁻¹, the second is B and its weight is 1/2. The α-power of their mean occurs on both sides of A.",
+      "dependencies": "This uses Mathlib's matrix inverse on invertible matrices and the local spectral power and weighted geometric mean definitions.",
+      "hypotheses": "PosDef makes A invertible with positive definite inverse. Consequently L and its power are positive definite and the resulting congruence is positive definite.",
+      "nonvacuity": "With scalar positive inputs the congruence simplifies to A^(1−α) B^α, and with A=B it returns A.",
+      "quantifiers": "The same universally quantified real weight α enters both outer factors. The helper takes the two matrices in their listed order.",
+      "scope_and_credit": "Hiai gives Fα in §2(iv), equation (2.3), p. 4, and credits the preceding literature for the spectral geometric mean and its weighted extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p=1 this is Fα(A,B). The p→0 limit occurs in the paper as Theorem 2.2 and p=0 lies outside the question's parameter range.",
+      "clause": "quasi-extension",
+      "conclusion": "The formula produces SGα,p(A,B), the left side of the fixed comparison, in the order specified in equation (2.4).",
+      "definitions": "The helper applies Fα to A^p and B^p and applies the outer real power 1/p to the resulting positive definite matrix.",
+      "dependencies": "This uses the target's spectralGeometricMean and matrixPower helpers. Their definitions implement the nested matrix powers in the paper.",
+      "hypotheses": "The premise 0 < p makes 1/p positive. Since input powers and the spectral mean are positive definite, the outer spectral power is well defined.",
+      "nonvacuity": "The α=2, p=1 instance in dimension two is admissible and the fixed upstream proof constructs its positive definite inputs explicitly.",
+      "quantifiers": "The source weights α and p remain independent, and the same p is used for both input powers before taking the reciprocal power.",
+      "scope_and_credit": "This is Hiai's equation (2.4), p. 4, for SG. Section 2(v) defines a different mean with a tilde.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With α>1 the coefficient 1−α is negative. The sum remains Hermitian and the exponential still has positive eigenvalues.",
+      "clause": "log-euclidean",
+      "conclusion": "The result is the positive definite Log-Euclidean mean LEα(A,B) used on the right side of the assertion.",
+      "definitions": "The inner functional calculi give the matrix logarithms, the scalar coefficients are 1−α and α, and the outer calculus gives the exponential of their sum.",
+      "dependencies": "This uses Mathlib's real logarithm and exponential through real continuous functional calculus and real scalar multiplication.",
+      "hypotheses": "On positive definite inputs the logs are Hermitian and both scalar weights are real. The exponential of that Hermitian sum has strictly positive spectrum.",
+      "nonvacuity": "With A=B=I each log is zero and the result is the identity, giving an in-domain example for every admissible α and p.",
+      "quantifiers": "One real weight α is shared with SG. The formula depends on both matrices and on α for each p quantified by the target.",
+      "scope_and_credit": "The positive definite formula is from Hiai's §2(vii), p. 5. Equation (2.8) gives the accompanying semidefinite definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k=0 both empty products are one. At k=m both full index sets are forced and the determinant equality enforces the endpoint condition.",
+      "clause": "log-majorization",
+      "conclusion": "For each k use a maximizing left subset to recover the top-k comparison. Conversely, a maximizing right subset bounds every left subset of size k. The final conjunct is determinant equality.",
+      "definitions": "The product of the k largest positive eigenvalues maximizes the product over all k-element subsets. Distinct indices retain eigenvalue multiplicities.",
+      "dependencies": "This uses Mathlib's Hermitian eigenvalues, finite products and complex determinant. The semantic translation uses positivity of the spectra.",
+      "hypotheses": "Positive definite input pairs yield positive definite outputs. The Hermitian proofs used to index their eigenvalues exist and give proof-independent lists.",
+      "nonvacuity": "The k=1 comparison is substantive. The fixed witness has a left eigenvalue above 2 and every right eigenvalue at most 2.",
+      "quantifiers": "Lean ranges over all left index subsets and permits a right index subset of exactly the same size for each one. This covers each cardinality.",
+      "scope_and_credit": "Hiai's definition of log-majorization on p. 7 requires both all top-k comparisons and equality of determinants. Remark 2.4(2) also gives the common determinant for positive definite inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order extends to boundary matrices with zero eigenvalues through the product definition. Restricting back to positive definite inputs gives the other implication.",
+      "clause": "positive-definite-reduction",
+      "conclusion": "Proposition 2.1(2) gives joint regularization limits for both means. Continuity of ordered eigenvalues, their products and determinants passes both conjuncts to the limit.",
+      "definitions": "The support projection s(A) is the orthogonal projection onto the range of a positive semidefinite A. Both means use the source's specified common domain.",
+      "dependencies": "This equivalence uses Hiai's Proposition 2.1(2), pp. 5–6, and finite-dimensional continuity of ordered Hermitian eigenvalues and the determinant.",
+      "hypotheses": "For any in-domain semidefinite pair and ε>0, A+εI and B+εI are positive definite. A positive definite pair itself has support equal to the identity.",
+      "nonvacuity": "The interior contains all positive definite pairs, including the concrete two-dimensional witness, so a failure in the interior already disproves the extended assertion.",
+      "quantifiers": "The domain reduction works separately at every fixed α>1, p>0 and positive dimension before requiring the comparison for every such choice.",
+      "scope_and_credit": "The paper includes semidefinite pairs with s(A)≥s(B) for the relevant parameters. The frozen choice of the positive definite formulation preserves the full yes-or-no question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The m=0 instance is true by the empty product and determinant rules. The table distinguishes the open α>1 row entry from the known α<1 behavior.",
+      "clause": "problem-3-20",
+      "conclusion": "The target asserts the full SG-to-LE log-majorization in this direction. The separately submitted disproof is the logical negation of this universal proposition.",
+      "definitions": "The two Hermitian arguments are proof witnesses required by the eigenvalue API. Both means are positive definite here, and proof irrelevance makes the witnesses immaterial.",
+      "dependencies": "The claim unfolds to the target's definitions of SG and LE and log-majorization. The source quantifiers are given by Problem 3.20, the table convention and §6(1).",
+      "hypotheses": "The inequalities on α and p are strict, with the same α on both sides. The limits extend the target's positive definite result to Hiai's stated semidefinite domain if it holds.",
+      "nonvacuity": "The fixed declaration supplies Hermitian witnesses at α=2, p=1, m=2, along with admissible A and B. This rules out any vacuity from the proof binders.",
+      "quantifiers": "The frozen proposition is universal over α>1, p>0, every finite positive dimension, and all positive definite A and B in that dimension.",
+      "scope_and_credit": "Fumio Hiai posed Problem 3.20 in arXiv:2510.04691v3, pp. 22–23. The fixed TrureTuring result separately supplies a two-dimensional counterexample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5902863c013fdea3a88e11c9be3cab9daee988840a6ca81db65c399d9c036698",
+  "repository": "lean4human/L4H-20261209-080636-F899-HiaiSpectralGeometricLogEuclidean",
+  "reviewer_operation": "site-review-9WmGQ1d0XbnwCTNaR-lQZiMSQDQd6FrnOCWK86NM7h4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 3.20, its p. 23 table and §6(1) identify the quantified α>1, p>0 comparison, with SG on the left and LE on the right. Every input and comparison component appears in the frozen target, with spectral powers, both means, the strict parameter bounds, all positive dimensions, all positive definite matrix pairs, each top-k product inequality and equality of determinants. Proposition 2.1(2) and continuity extend a universal interior comparison to the paper's whole common semidefinite domain. The harmless empty dimension and Hermitian proof witnesses leave the mathematical scope intact. Hiai's question and the independently cited TrureTuring disproof retain separate attribution.",
+  "source_digest": "71015e31f76ebb25b0684c3d944deca3c6308c1a9f03e3f0ee53288e934d83c5",
+  "target_id": "proposition"
+}
