@@ -24,6 +24,30 @@
           "value": "判定在 α > 1 时，p 趋于零所得的对数欧几里得均值能否作为拟加权谱几何均值的统一对数主序上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The α=1 and p=0 cases lie outside the question. For m=0 all index sets are empty and both determinants are one. At a singular admissible pair both means and the required comparisons extend by simultaneous positive regularization.",
+        "correspondence": {
+          "conclusion": "For every admissible choice the assertion requires SGα,p(A,B) ≺log LEα(A,B), including each eigenvalue product inequality and exact equality of determinants.",
+          "correspondence": "The target's ∀-left-subset ∃-right-subset test recovers all top-k comparisons by maximizing positive eigenvalue products at fixed cardinality. Both means admit Hermitian witnesses and the determinant clause is explicit. PosDef preserves the source scope by the joint limits in Proposition 2.1(2).",
+          "definitions": "The source uses spectral powers, A #β B from (2.1), Fα from (2.3), SGα,p from (2.4), and LEα from §2(vii). The target implements these formulas with real continuous functional calculus and ordinary matrix operations on the positive definite domain.",
+          "hypotheses": "Both inputs are same-size positive definite complex matrices, the real weight satisfies α>1, and the real power satisfies p>0. Proposition 2.1(2) reduces the stated semidefinite domain with s(A)≥s(B) to positive definite pairs.",
+          "reviewer": "site-review-9WmGQ1d0XbnwCTNaR-lQZiMSQDQd6FrnOCWK86NM7h4",
+          "scope": "This records the universal comparison in Problem 3.20. Problem 3.12 supplies a sufficient route via a different comparison, and the p. 23 table gives the opposite-direction and other-parameter results separately. Hiai posed the question and the fixed TrureTuring result gives its disproof.",
+          "source_statement": "Fumio Hiai, arXiv:2510.04691v3, §3.4, Problem 3.20, p. 22 and the p. 23 summary table. Section 6(1), p. 33, states the positive definite universal comparison convention."
+        },
+        "dependencies": "The frozen target imports Mathlib matrix order, real rpow continuous functional calculus and the matrix inverse. The paper correspondence uses Proposition 2.1(2), spectral positivity of the means, and finite-dimensional continuity of ordered eigenvalues and determinants.",
+        "domains": "The Lean binders range over α and p in ℝ, m in ℕ, and complex square matrices indexed by Fin m. The positivity and strict parameter premises select the interior of the paper's common domain.",
+        "evidence": {
+          "audit_sha256": "8e5c4c99c10e3057f4e7a25820e00f0ef71f5892f9393e1ba015117b31049aa7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5902863c013fdea3a88e11c9be3cab9daee988840a6ca81db65c399d9c036698"
+        },
+        "nonvacuity": "For each positive size A=B=I makes both means equal I and satisfies all hypotheses. At α=2, p=1, m=2 the fixed witness has positive definite inputs and Hermitian outputs and yields a strict violation of the singleton inequality.",
+        "preparer": "site-publication-02c6022affe00c3b8cf84eb24614d98d780de87e",
+        "reviewer": "site-review-9WmGQ1d0XbnwCTNaR-lQZiMSQDQd6FrnOCWK86NM7h4",
+        "source_sha256": "71015e31f76ebb25b0684c3d944deca3c6308c1a9f03e3f0ee53288e934d83c5",
+        "target_digest": "954e9f90a630fafa9238aca8163c90220d3c583b81a6f0b7e6a696c8daf4dd68"
+      },
       "source": {
         "authors": [
           "Fumio Hiai"
@@ -34,7 +58,7 @@
         "revision": "02c6022affe00c3b8cf84eb24614d98d780de87e",
         "sha256": "71015e31f76ebb25b0684c3d944deca3c6308c1a9f03e3f0ee53288e934d83c5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "954e9f90a630fafa9238aca8163c90220d3c583b81a6f0b7e6a696c8daf4dd68"
     }
   }
